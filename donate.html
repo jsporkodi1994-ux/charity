@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    background-color: #fff;
+    line-height: 1.6;
+}
+
+.donate-container {
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.donate-header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.donate-header p {
+    color: #555;
+    font-size: 0.95rem;
+    margin-bottom: 40px;
+}
+
+/* Form Sections */
+.form-section {
+    margin-bottom: 35px;
+}
+
+.form-section h3 {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* Input Fields Styling */
+.input-group input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03); /* Subtle shadow from image */
+    font-size: 0.9rem;
+}
+
+/* Amount Buttons Grid */
+.amount-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 120px);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.amount-btn {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #f9f9f9;
+    cursor: pointer;
+    font-weight: 600;
+    color: #444;
+    transition: all 0.2s;
+}
+
+.amount-btn:hover {
+    background: #eeeeee;
+}
+
+/* Select Dropdown */
+.select-wrapper select {
+    width: 300px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    color: #666;
+    background-color: #fff;
+}
+
+/* Submit Button & Security Text */
+.submit-area {
+    text-align: right; /* Aligned to the right as per image */
+    margin-top: 20px;
+}
+
+.btn-donate-secure {
+    background-color: #2b4485; /* Specific Navy Blue from Donate.PNG */
+    color: #fff;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-donate-secure:hover {
+    background-color: #1e3163;
+}
+
+.secure-text {
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 10px;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 600px) {
+    .amount-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .submit-area {
+        text-align: center;
+    }
+    .select-wrapper select {
+        width: 100%;
+    }
+}
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <main class="donate-container">
+        <header class="donate-header">
+            <h1>Make a Difference Today</h1>
+            <p>Your generous donation will help us continue our mission to support communities in need. Choose an amount below or enter a custom amount to make a secure donation.</p>
+        </header>
+
+        <form class="donate-form">
+            <section class="form-section">
+                <h3>Donor Information</h3>
+                <div class="input-group">
+                    <input type="text" placeholder="Name" required id="fullname">
+                    <input type="email" placeholder="Email" required id="mail">
+                    <input type="text" placeholder="Address" required id="address">
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h3>Select Donation Amount</h3>
+                <div class="amount-grid">
+                    <button type="button" class="amount-btn">₹500</button>
+                    <button type="button" class="amount-btn">₹1000</button>
+                    <button type="button" class="amount-btn">₹2000</button>
+                    <button type="button" class="amount-btn">Custom</button>
+                </div>
+
+                <div class="select-wrapper">
+                    <select id="cause-select">
+                        <option value="" disabled selected>Select a Cause</option>
+                        <option value="healthcare">Healthcare for Children</option>
+                        <option value="education">Education for All</option>
+                        <option value="poverty">Poverty Relief</option>
+                    </select>
+                </div>
+            </section>
+
+            <div class="submit-area">
+                <a href="thank.html" class="btn-donate-secure">Donate Securely</a>
+                <p class="secure-text">Your donation is safe with us. We use secure payment processing.</p>
+            </div>
+        </form>
+    </main>
+<script>
+    const fullNameInput = document.getElementById("fullname");
+
+fullNameInput.addEventListener("focus", () => {
+    if (fullNameInput.value === "") {
+        fullNameInput.value = "ABISHEK";
+    }
+});
+    const mailInput=document.getElementById("mail");
+    mailInput.addEventListener("focus",()=>
+    { 
+        if(mailInput.value==="")
+        {
+            mailInput.value="abishek123@gmail.com";
+        }
+    });
+
+
+    const addInput=document.getElementById("address");
+    addInput.addEventListener("focus",()=>
+    {
+        if (addInput.value==="")
+        {
+            addInput.value="102, 4th corner , main road kilambakkam, chennai-600009"
+        }
+    });
+    </script>
+    
+
+      <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+
+</body>
+</html>

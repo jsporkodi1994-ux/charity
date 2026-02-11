@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    color: #333;
+    line-height: 1.6;
+    background-color: #fff;
+}
+
+.about-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Headings */
+.main-title {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.sub-title {
+    font-size: 1.2rem;
+    margin: 30px 0 15px 0;
+    font-weight: 600;
+}
+
+.description {
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+/* Image Placeholder */
+.hero-image img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 40px;
+}
+
+/* Values Grid (Thin bordered cards) */
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.value-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 25px;
+    transition: box-shadow 0.3s;
+}
+
+.value-card i {
+    font-size: 1.5rem;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.value-card h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+.value-card p {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+/* Team Grid (Circular Avatars) */
+.team-grid {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.team-member {
+    flex: 1;
+    min-width: 200px;
+}
+
+.avatar {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #f0f0f0;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.team-member h4 {
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.team-member p {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .team-grid {
+        flex-direction: column;
+    }
+}
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <main class="about-container">
+        <section class="about-section text-center">
+            <h1 class="main-title">About Us</h1>
+            <h2 class="sub-title">Our Story</h2>
+            <p class="description">
+                HopeHands Foundation was established in 2010 by Sarah Johnson and David Lee, two individuals driven by a shared vision of creating a world where every person has access to basic necessities and opportunities for a better life. Their journey began with a small community project, addressing immediate needs such as food and shelter for underprivileged families.
+            </p>
+            <div class="hero-image">
+                <img src="about.jpg" alt="Illustration">
+            </div>
+        </section>
+
+        <section class="about-section text-center">
+            <h2 class="sub-title">Vision & Mission</h2>
+            <p class="description">
+                Our vision is to build a world where every individual has the opportunity to thrive, free from poverty and injustice. We strive to empower communities, ensuring access to essential resources and fostering sustainable development.
+            </p>
+        </section>
+
+        <section class="about-section text-center">
+            <h2 class="sub-title">Our Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <i class="far fa-heart"></i>
+                    <h3>Compassion</h3>
+                    <p>We approach our work with empathy and understanding, respecting the inner dignity of every person.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Collaboration</h3>
+                    <p>We believe in the power of partnerships and collective action to achieve lasting change.</p>
+                </div>
+                <div class="value-card">
+                    <i class="far fa-lightbulb"></i>
+                    <h3>Integrity</h3>
+                    <p>We uphold the highest standards of honesty and ethical conduct in all our endeavors.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section text-center">
+            <h2 class="sub-title">Our Team</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="avatar"><img src="a1.jpg" alt="Sarah Johnson"></div>
+                    <h4>Sarah Johnson</h4>
+                    <p>Co-Founder & Executive Director</p>
+                </div>
+                <div class="team-member">
+                    <div class="avatar"><img src="a2.jpg" alt="David Lee"></div>
+                    <h4>David Lee</h4>
+                    <p>Co-Founder & Program Director</p>
+                </div>
+                <div class="team-member">
+                    <div class="avatar"><img src="a3.jpg" alt="Emily Carter"></div>
+                    <h4>Emily Carter</h4>
+                    <p>Volunteer Coordinator</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+
+      <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.text-center { text-align: center; }
+.section-padding { padding: 60px 0; }
+.grey-bg { background-color: #fcfcfc; }
+
+.section-title {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+/* Hero Section */
+.hero {
+    background-color: #007681; /* Teal color from home.PNG */
+    height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+}
+
+.hero h1 { font-size: 2.5rem; margin-bottom: 15px; }
+.hero p { font-size: 1.1rem; margin-bottom: 30px; max-width: 600px; }
+
+/* Buttons */
+.btn-primary {
+    background: #1e3a8a; /* Dark Blue */
+    color: white;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 5px;
+    display: inline-block;
+}
+
+.btn-secondary {
+    background: white;
+    color: #333;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 5px;
+    display: inline-block;
+}
+
+.btn-secondary-light {
+    background: #e5e7eb;
+    color: #333;
+    padding: 10px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+/* Grids */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.cause-mini-card {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: left;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.card-img { height: 150px; background: #ccc; }
+
+.card-body { padding: 15px; }
+.card-body h3 { font-size: 1rem; margin-bottom: 10px; }
+.card-body p { font-size: 0.85rem; color: #666; }
+
+/* Impact Section */
+.impact-grid {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+}
+
+.impact-box {
+    background: #f3f4f6;
+    padding: 20px;
+    flex: 1;
+    border-radius: 5px;
+}
+
+.impact-label { display: block; font-size: 0.9rem; color: #555; }
+.impact-number { font-size: 1.5rem; font-weight: bold; }
+
+/* Testimonials */
+.testimonial-card {
+    border: 1px solid #ddd;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.stars { color: #000; margin: 10px 0; }
+.hero{position: relative;}
+.hero-overlay{position: absolute;
+top: 50%; bottom: 50%;}
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+        <section class="hero">
+                <img src="home.jpg" width="100%" height="100%">
+            
+        <div class="hero-overlay">
+            <h1>Together, We Can Change Lives</h1>
+            <p>Your kindness today can bring hope, health, and happiness to someone in need.</p>
+            <div class="hero-btns">
+                <a href="#" class="btn-primary">Donate Now</a>
+                <a href="volunteer.html" class="btn-secondary">Become a Volunteer</a>
+            </div>
+            
+        </div>
+    </section>
+
+    <section class="container text-center section-padding">
+        <h2 class="section-title">Our Mission</h2>
+        <p class="mission-text">At HopeHands Foundation, our mission is to empower communities and transform lives through compassionate action and sustainable solutions. We are dedicated to providing essential resources, fostering education, and promoting well-being for those facing adversity. Together, we strive to build a brighter future, one hand at a time.</p>
+    </section>
+
+    <section class="container text-center section-padding grey-bg">
+        <h2 class="section-title">Our Causes</h2>
+        <div class="card-grid">
+            <article class="cause-mini-card">
+                <div class="card-img placeholder-1"><img src="h1.jpg"></div>
+                <div class="card-body">
+                    <h3>Education for Children</h3>
+                    <p>Providing quality education and resources to underprivileged children...</p>
+                </div>
+            </article>
+            <article class="cause-mini-card">
+                <div class="card-img placeholder-2"><img src="h2.jpg"></div>
+                <div class="card-body">
+                    <h3>Medical Support</h3>
+                    <p>Offering medical assistance and healthcare support to those in need...</p>
+                </div>
+            </article>
+            <article class="cause-mini-card">
+                <div class="card-img placeholder-3"><img src="h3.jpg"></div>
+                <div class="card-body">
+                    <h3>Food & Shelter</h3>
+                    <p>Providing food, shelter, and basic necessities to individuals and families...</p>
+                </div>
+            </article>
+            <article class="cause-mini-card">
+                <div class="card-img placeholder-4"><img src="h4.jpg"></div>
+                <div class="card-body">
+                    <h3>Disaster Relief</h3>
+                    <p>Responding swiftly to natural disasters and providing immediate relief...</p>
+                </div>
+            </article>
+        </div>
+        <div class="section-btns">
+            <a href="#" class="btn-primary">Donate</a>
+            <a href="#" class="btn-secondary-light">Learn More</a>
+        </div>
+    </section>
+
+    <section class="container text-center section-padding">
+        <h2 class="section-title">Impact Section</h2>
+        <div class="impact-grid">
+            <div class="impact-box">
+                <span class="impact-label">Lives Helped</span>
+                <span class="impact-number">10,000+</span>
+            </div>
+            <div class="impact-box">
+                <span class="impact-label">Volunteers</span>
+                <span class="impact-number">500+</span>
+            </div>
+            <div class="impact-box">
+                <span class="impact-label">Projects Completed</span>
+                <span class="impact-number">120+</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="container text-center section-padding">
+        <h2 class="section-title">Stories / Testimonials</h2>
+        <div class="card-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="user-info"><img src="a1.jpg">
+                        <strong>Sophia Carter</strong>
+                        <span>2023-09-15</span>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p>"HopeHands Foundation has truly made a difference in my life. Their support helped me get back on my feet..."</p>
+            </div>
+
+             <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="user-info"><img src="a2.jpg">
+                        <strong>David Lee</strong>
+                        <span>2023-09-15</span>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p>"HopeHands Foundation has truly made a difference in my life. Their support helped me get back on my feet..."</p>
+            </div>
+
+             <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="user-info"><img src="a3.jpg">
+                        <strong>Emily Carter</strong>
+                        <span>2023-09-15</span>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p>"HopeHands Foundation has truly made a difference in my life. Their support helped me get back on my feet..."</p>
+            </div>
+            </div>
+    </section>
+
+
+    
+
+      <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+
+</body>
+</html>

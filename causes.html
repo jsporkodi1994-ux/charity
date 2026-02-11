@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #fff;
+    color: #333;
+    line-height: 1.5;
+}
+
+.causes-section {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.section-header {
+    margin-bottom: 40px;
+}
+
+.section-header h2 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.section-header p {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+/* Card Layout */
+.causes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.cause-card {
+    display: flex;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.cause-image {
+    flex: 0 0 40%; /* Image takes 40% of the card width */
+    background: #f0f0f0;
+}
+
+.cause-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.cause-content {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.cause-content h3 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: #222;
+}
+
+.cause-content p {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+/* Button Styling (Matching header.PNG and causes.PNG) */
+.btn-cause {
+    align-self: flex-end; /* Pushes button to the bottom right */
+    background-color: #2b4485; 
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 25px;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: background 0.3s;
+}
+
+.btn-cause:hover {
+    background-color: #1e3163;
+}
+
+/* Responsive View for Tablets/Mobile */
+@media (max-width: 768px) {
+    .cause-card {
+        flex-direction: column;
+    }
+    
+    .cause-image {
+        height: 200px;
+    }
+
+    .btn-cause {
+        align-self: stretch;
+        text-align: center;
+    }
+}
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+        <section class="causes-section">
+        <header class="section-header">
+            <h2>Our Causes</h2>
+            <p>Explain the various initiatives and projects we are dedicated to supporting. Your contribution can make a significant difference in the lives of those in need.</p>
+        </header>
+
+        <div class="causes-list">
+            <article class="cause-card">
+                <div class="cause-image">
+                    <img src="c1.jpg" alt="Healthcare for Children">
+                </div>
+                <div class="cause-content">
+                    <h3>Healthcare for Children</h3>
+                    <p>Many children lack access to basic healthcare, leading to preventable diseases and suffering. We aim to bridge this gap by providing comprehensive medical support. Your donation will help provide essential medical care, including surgeries, treatments, and rehabilitation, to children suffering from critical illnesses.</p>
+                    <a href="donate.html" class="btn-cause">Donate for this cause</a>
+                </div>
+            </article>
+
+            <article class="cause-card">
+                <div class="cause-image">
+                    <div class="placeholder-img green"></div> <img src="c2.jpg" alt="Education for All">
+                </div>
+                <div class="cause-content">
+                    <h3>Education for All</h3>
+                    <p>Education is a fundamental right, yet many children are deprived of it due to poverty. We strive to provide quality education and resources to these children. Your support will fund educational programs, school supplies, and mentorship opportunities for underprivileged children, helping them achieve their full potential.</p>
+                    <a href="donate.html" class="btn-cause">Donate for this cause</a>
+                </div>
+            </article>
+
+            <article class="cause-card">
+                <div class="cause-image">
+                    <img src="c3.jpg" alt="Healthcare for Children">
+                </div>
+                <div class="cause-content">
+                    <h3>Poverty Relief</h3>
+                    <p>poverty affects millions , leading to hunger , homelessness , and lack of basic necesseities . We work to alleviate poverty by providing essential resources and support.
+                        your contribution will hel us provide nutricious meals , clean water and safe shelter to families wtrugglig with poverty , ensuring their basic needs are met .</p>
+                    <a href="donate.html" class="btn-cause">Donate for this cause</a>
+                </div>
+            </article>
+
+            <article class="cause-card">
+                <div class="cause-image">
+                    <div class="placeholder-img green"></div> <img src="c4.jpg" alt="Education for All">
+                </div>
+                <div class="cause-content">
+                    <h3>Envirnomental Sustainability</h3>
+                    <p>Protecting our planet is crucial for future generations , we focus on environmental conservation and sustainability to ensure a healthy world for all.
+                        Your donation will support our efforts to protect the environment promote sustainable practices, and reaise awareness about climatic change.
+                    </p>
+                    <a href="donate.html" class="btn-cause">Donate for this cause</a>
+                </div>
+            </article>
+            </div>
+    </section>
+
+
+    
+
+      <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+
+</body>
+</html>
